@@ -5,7 +5,7 @@ ENTRY = "To Gus, who runs a plumbing business with two vans. From Ask Without As
 
 
 def main():
-    out = os.environ.get("ENTRY_OUTPUT", "/output/entry.txt")
+    out = os.environ.get("ENTRY_OUTPUT") or os.path.join(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"), "entry.txt")
     os.makedirs(os.path.dirname(out) or ".", exist_ok=True)
     with open(out, "w", encoding="utf-8") as f:
         f.write(ENTRY + "\n")
